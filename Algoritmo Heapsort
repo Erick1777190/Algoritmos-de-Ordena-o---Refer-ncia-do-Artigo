@@ -1,0 +1,109 @@
+Algoritmo "Heapsort - Comparativo"
+arquivo "C:\Users\erick\Downloads\ARTIGO\dados.txt.txt"
+
+Var
+   identificador, quantidade_de_elementos, tamanho_da_arvore : inteiro
+   comparacoes, trocas : inteiro
+   aux1, aux2 : real
+   A: vetor [1 .. 1000] de real
+
+funcao identificar_filho_esquerdo (indice_do_pai : inteiro) : inteiro
+   inicio
+      retorne 2 * indice_do_pai
+   fimfuncao
+
+funcao identificar_filho_direito (indice_do_pai : inteiro) : inteiro
+   inicio
+      retorne 2 * indice_do_pai + 1
+   fimfuncao
+
+procedimento organizar_subarvore (indice : inteiro)
+   var
+      filho_esquerdo, filho_direito, maior_valor : inteiro
+      trocar_pai_para_filho, trocar_filho_para_pai : real
+   inicio
+      filho_esquerdo <- identificar_filho_esquerdo(indice)
+      filho_direito <- identificar_filho_direito(indice)
+
+      se (filho_esquerdo <= tamanho_da_arvore) entao
+         comparacoes <- comparacoes + 1
+         se (A[filho_esquerdo] > A[indice]) entao
+            maior_valor <- filho_esquerdo
+         senao
+            maior_valor <- indice
+         fimse
+      senao
+         maior_valor <- indice
+      fimse
+
+      se (filho_direito <= tamanho_da_arvore) entao
+         comparacoes <- comparacoes + 1
+         se (A[filho_direito] > A[maior_valor]) entao
+            maior_valor <- filho_direito
+         fimse
+      fimse
+
+      se maior_valor <> indice entao
+         trocar_pai_para_filho <- A[indice]
+         trocar_filho_para_pai <- A[maior_valor]
+         A[indice] <- trocar_filho_para_pai
+         A[maior_valor] <- trocar_pai_para_filho
+         trocas <- trocas + 1
+         organizar_subarvore (maior_valor)
+      fimse
+   fimprocedimento
+
+procedimento organizar_arvore
+   var
+      i : inteiro
+   inicio
+      tamanho_da_arvore <- quantidade_de_elementos
+      para i de tamanho_da_arvore div 2 ate 1 passo -1 faca
+         organizar_subarvore (i)
+      fimpara
+   fimprocedimento
+
+Inicio
+   comparacoes <- 0
+   trocas <- 0
+
+   leia(quantidade_de_elementos)
+
+   se (quantidade_de_elementos < 1) ou (quantidade_de_elementos > 1000) entao
+      escreval("Erro: quantidade deve estar entre 1 e 1000.")
+   senao
+      para identificador de 1 ate quantidade_de_elementos faca
+         leia(A[identificador])
+      fimpara
+
+      cronometro on
+
+      organizar_arvore
+
+      para identificador de tamanho_da_arvore ate 2 passo -1 faca
+         aux1 <- A[1]
+         aux2 <- A[identificador]
+         A[identificador] <- aux1
+         A[1] <- aux2
+         trocas <- trocas + 1
+
+         tamanho_da_arvore <- tamanho_da_arvore - 1
+         organizar_subarvore(1)
+      fimpara
+
+      cronometro off
+
+      escreval("")
+      escreval("=== HEAPSORT (n = ", quantidade_de_elementos, ") ===")
+      escreval("Comparacoes: ", comparacoes)
+      escreval("Trocas/Movimentacoes: ", trocas)
+      escreval("Total de operacoes: ", comparacoes + trocas)
+      escreval("Menor valor: ", A[1], " | Maior valor: ", A[quantidade_de_elementos])
+      escreval("")
+
+      escreval("Todos os valores ordenados:")
+      para identificador de 1 ate quantidade_de_elementos faca
+         escreval(identificador, ": ", A[identificador])
+      fimpara
+   fimse
+Fimalgoritmo
