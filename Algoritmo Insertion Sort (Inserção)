@@ -1,0 +1,59 @@
+Algoritmo "Insertion Sort - Comparativo"
+arquivo "C:\Users\erick\Downloads\ARTIGO\dados.txt.txt"
+
+Var
+   identificador, quantidade_de_elementos, i, j : inteiro
+   comparacoes, trocas : inteiro
+   chave : real
+   A: vetor [1 .. 1000] de real
+
+Inicio
+   comparacoes <- 0
+   trocas <- 0
+
+   leia(quantidade_de_elementos)
+
+   se (quantidade_de_elementos < 1) ou (quantidade_de_elementos > 1000) entao
+      escreval("Erro: quantidade deve estar entre 1 e 1000.")
+   senao
+      para identificador de 1 ate quantidade_de_elementos faca
+         leia(A[identificador])
+      fimpara
+
+      cronometro on
+
+      para i de 2 ate quantidade_de_elementos faca
+         chave <- A[i]
+         j <- i - 1
+
+         enquanto (j >= 1) faca
+            comparacoes <- comparacoes + 1
+            se (A[j] > chave) entao
+               A[j + 1] <- A[j]
+               trocas <- trocas + 1
+               j <- j - 1
+            senao
+               interrompa
+            fimse
+         fimenquanto
+
+         A[j + 1] <- chave
+         trocas <- trocas + 1
+      fimpara
+
+      cronometro off
+
+      escreval("")
+      escreval("=== INSERTION SORT (n = ", quantidade_de_elementos, ") ===")
+      escreval("Comparacoes: ", comparacoes)
+      escreval("Trocas/Movimentacoes: ", trocas)
+      escreval("Total de operacoes: ", comparacoes + trocas)
+      escreval("Menor valor: ", A[1], " | Maior valor: ", A[quantidade_de_elementos])
+      escreval("")
+
+      escreval("Todos os valores ordenados:")
+      para identificador de 1 ate quantidade_de_elementos faca
+         escreval(identificador, ": ", A[identificador])
+      fimpara
+   fimse
+Fimalgoritmo
