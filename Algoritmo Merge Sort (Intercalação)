@@ -1,0 +1,95 @@
+Algoritmo "Merge Sort - Comparativo"
+arquivo "C:\Users\erick\Downloads\ARTIGO\dados.txt.txt"
+
+Var
+   identificador, quantidade_de_elementos : inteiro
+   comparacoes, trocas : inteiro
+   A: vetor [1 .. 1000] de real
+   aux: vetor [1 .. 1000] de real
+
+procedimento intercalar (inicio_vet, meio, fim : inteiro)
+   var
+      i, j, k : inteiro
+   inicio
+      i <- inicio_vet
+      j <- meio + 1
+      k <- inicio_vet
+
+      enquanto (i <= meio) e (j <= fim) faca
+         comparacoes <- comparacoes + 1
+         se (A[i] <= A[j]) entao
+            aux[k] <- A[i]
+            i <- i + 1
+         senao
+            aux[k] <- A[j]
+            j <- j + 1
+         fimse
+         trocas <- trocas + 1
+         k <- k + 1
+      fimenquanto
+
+      enquanto (i <= meio) faca
+         aux[k] <- A[i]
+         i <- i + 1
+         k <- k + 1
+         trocas <- trocas + 1
+      fimenquanto
+
+      enquanto (j <= fim) faca
+         aux[k] <- A[j]
+         j <- j + 1
+         k <- k + 1
+         trocas <- trocas + 1
+      fimenquanto
+
+      para i de inicio_vet ate fim faca
+         A[i] <- aux[i]
+         trocas <- trocas + 1
+      fimpara
+   fimprocedimento
+
+procedimento merge_sort (inicio_vet, fim : inteiro)
+   var
+      meio : inteiro
+   inicio
+      se (inicio_vet < fim) entao
+         meio <- (inicio_vet + fim) div 2
+         merge_sort(inicio_vet, meio)
+         merge_sort(meio + 1, fim)
+         intercalar(inicio_vet, meio, fim)
+      fimse
+   fimprocedimento
+
+Inicio
+   comparacoes <- 0
+   trocas <- 0
+
+   leia(quantidade_de_elementos)
+
+   se (quantidade_de_elementos < 1) ou (quantidade_de_elementos > 1000) entao
+      escreval("Erro: quantidade deve estar entre 1 e 1000.")
+   senao
+      para identificador de 1 ate quantidade_de_elementos faca
+         leia(A[identificador])
+      fimpara
+
+      cronometro on
+
+      merge_sort(1, quantidade_de_elementos)
+
+      cronometro off
+
+      escreval("")
+      escreval("=== MERGE SORT (n = ", quantidade_de_elementos, ") ===")
+      escreval("Comparacoes: ", comparacoes)
+      escreval("Trocas/Movimentacoes: ", trocas)
+      escreval("Total de operacoes: ", comparacoes + trocas)
+      escreval("Menor valor: ", A[1], " | Maior valor: ", A[quantidade_de_elementos])
+      escreval("")
+
+      escreval("Todos os valores ordenados:")
+      para identificador de 1 ate quantidade_de_elementos faca
+         escreval(identificador, ": ", A[identificador])
+      fimpara
+   fimse
+Fimalgoritmo
